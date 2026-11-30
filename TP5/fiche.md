@@ -1,4 +1,4 @@
-# Fiche de révision — Contrôle d'accès, logique métier, sessions & OWASP Top 10 2025
+# Fiche de révision - Contrôle d'accès, logique métier, sessions & OWASP Top 10 2025
 
 ## 1. Authentification vs Autorisation
 
@@ -12,7 +12,7 @@
 
 | Scénario / Défi | Catégorie / Notion | Ce qui l'a permise | Défense côté serveur / application | Captures |
 | :--- | :--- | :--- | :--- | :--- |
-| **Panier d'un autre client** (`bid`) | **IDOR** — **A01 Broken Access Control** | Identifiant `bid` modifiable côté client sans contrôle d'appartenance du panier à chaque requête. | Vérifier systématiquement côté serveur que la ressource appartient à l'utilisateur connecté. | `1.png`, `2.png` |
+| **Panier d'un autre client** (`bid`) | **IDOR** - **A01 Broken Access Control** | Identifiant `bid` modifiable côté client sans contrôle d'appartenance du panier à chaque requête. | Vérifier systématiquement côté serveur que la ressource appartient à l'utilisateur connecté. | `1.png`, `2.png` |
 | **Connexion admin** (`ffuf` + `rockyou`) | **A07 Authentication Failures** | Mot de passe faible (`admin123`) et aucune limitation/ralentissement des tentatives (`rate limiting`). | Politique de mot de passe robuste, *rate limiting* / verrouillage progressif, MFA, hachage lent et salé (*bcrypt* / *Argon2*), pas de compte par défaut. | `3.png`, `4.png`, `5.png` |
 | **Compte admin fabriqué** (`POST /api/Users`) | **Mass Assignment** (ATT&CK `T1136` / `T1078`) | Le serveur accepte et recopie le champ `"role": "admin"` envoyé dans le corps JSON. | Fixer les champs sensibles (`role`) côté serveur et n'accepter que les champs explicitement autorisés (liste blanche). | `6.png`, `7.png` |
 | **Commande à total négatif** (`quantity: -100`) | **A06 Insecure Design** (logique métier) | Quantité négative acceptée produisant un montant négatif (`-199.00¤`). | Valider les règles métier côté serveur (ex. `quantité > 0`, `total >= 0`), pas seulement le type numérique. | `8.png`, `9.png`, `10.png` |
