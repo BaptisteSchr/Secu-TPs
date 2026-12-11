@@ -20,7 +20,7 @@ Les **64 caractères hexadécimaux** correspondent exactement.
 
 > **Ce que cela prouve :** Cette empreinte garantit que le fichier téléchargé est strictement identique au bit près à celui fourni par l'enseignant (qui a calculé ce hash). En revanche, l'auteur d'origine de la capture (Chris Sanders) ne publiant pas d'empreinte officielle, ce hash ne prouve pas à lui seul l'authenticité auprès de l'auteur initial : il faudrait pour cela que l'empreinte provienne directement de l'auteur via un canal distinct, idéalement signée numériquement.
 
-![Vérification de l'empreinte SHA-256 de capture.pcapng](Capture/1.png)
+![Vérification de l'empreinte SHA-256 de capture.pcapng](Captures/1.png)
 
 ---
 
@@ -41,7 +41,7 @@ L'analyse de la capture `capture.pcapng` a été réalisée en ligne de commande
 tshark -r capture.pcapng -q -z conv,tcp
 ```
 
-![Identification des machines et conversations TCP](Capture/2.png)
+![Identification des machines et conversations TCP](Captures/2.png)
 
 ---
 
@@ -68,7 +68,7 @@ tshark -r capture.pcapng -Y 'ip.src == 172.16.0.8 && ip.dst == 64.13.134.52 && t
 tshark -r capture.pcapng -Y 'ip.src == 172.16.0.8 && ip.dst == 64.13.134.52 && tcp.flags.syn == 1 && tcp.flags.ack == 0' -T fields -e frame.time_epoch | awk 'NR==1 {first=$1} {last=$1} END {printf "Duree du scan : %.3f secondes\n", last-first}'
 ```
 
-![Comptage des ports contactés et calcul de la durée du scan](Capture/3.png)
+![Comptage des ports contactés et calcul de la durée du scan](Captures/3.png)
 
 ---
 
@@ -90,7 +90,7 @@ tshark -r capture.pcapng -Y 'ip.src == 64.13.134.52 && ip.dst == 172.16.0.8 && t
 tshark -r capture.pcapng -Y 'ip.src == 64.13.134.52 && ip.dst == 172.16.0.8 && tcp.flags.reset == 1' -T fields -e tcp.srcport | sort -n | uniq -c
 ```
 
-![Analyse des réponses SYN-ACK et RST](Capture/4.png)
+![Analyse des réponses SYN-ACK et RST](Captures/4.png)
 
 ---
 
