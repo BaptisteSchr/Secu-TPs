@@ -1,73 +1,50 @@
-EXERCICE SUPPLEMENTAIRE - NOTPETYA (2017)
+# Exercice supplémentaire - NotPetya (2017)
 
-ETAPE 1 - PARADES D3FEND
+> **Contexte :** Analyse défensive de l'attaque **NotPetya (2017)** à l'aide de la matrice **MITRE D3FEND**, suivie d'une comparaison avec le graphe officiel proposé par MITRE.
 
-1. Executable Allowlisting
+---
 
-Tactique : Harden
+## Étape 1 - Parades D3FEND sélectionnées
 
-Empêche l'exécution de programmes non autorisés. Cela peut limiter l'exécution du malware sur les machines infectées.
+| # | Parade D3FEND | Tactique | Rôle et étape de l'attaque bloquée |
+| :--- | :--- | :--- | :--- |
+| **1** | **Executable Allowlisting** | **Harden** | Empêche l'exécution de programmes non autorisés, limitant ainsi le lancement du malware sur les machines infectées. |
+| **2** | **Network Traffic Filtering** | **Isolate** | Filtre les communications réseau (notamment le protocole **SMB**) entre les postes afin de freiner la propagation latérale de NotPetya. |
+| **3** | **Credential Hardening** | **Harden** | Renforce la protection des identifiants afin de limiter le vol et la réutilisation des mots de passe pour se déplacer vers d'autres machines. |
+| **4** | **Network Traffic Analysis** | **Detect** | Repère les communications inhabituelles entre les hôtes, notamment les tentatives de propagation latérale sur le réseau. |
 
-2. Network Traffic Filtering
+---
 
-Tactique : Isolate
+## Étape 2 - Comparaison avec le graphe officiel MITRE
 
-Permet de filtrer les communications réseau, notamment SMB, entre les machines. Cela limite la propagation de NotPetya sur le réseau.
+### Bilan des correspondances
 
-3. Credential Hardening
+* **Parades retrouvées dans le graphe MITRE :**
+  * `Executable Allowlisting`
+  * `Network Traffic Analysis`
+* **Parades proposées mais absentes sous ce nom exact :**
+  * `Network Traffic Filtering`
+  * `Credential Hardening`
+* **Parades supplémentaires proposées par MITRE :**
+  * `Service Binary Verification`
+  * `Network Traffic Policy Mapping`
+  * `Firmware Behavior Analysis`
+  * `Software Update`
+  * `Dynamic Analysis`
+  * `Logical Link Mapping`
+  * `Network Vulnerability Assessment`
+  * `Encrypted Tunnels`
+  * `Routing Access Mediation`
 
-Tactique : Harden
+### Analyse critique
 
-Renforce la protection des identifiants afin de limiter le vol et la réutilisation des mots de passe pour se déplacer vers d'autres machines.
+* **Parade de MITRE qui m'avait échappé - `Network Vulnerability Assessment` :**
+  Cette parade permet d'identifier les vulnérabilités des machines ainsi que les systèmes nécessitant des correctifs. Elle aurait permis de repérer en amont les machines vulnérables exploitées pour la propagation de NotPetya.
+* **Parade personnelle absente du graphe - `Credential Hardening` :**
+  Cette protection reste pleinement pertinente car elle renforce la sécurité des identifiants et limite leur vol ou leur réutilisation lors des mouvements latéraux.
 
-4. Network Traffic Analysis
+---
 
-Tactique : Detect
+## Conclusion
 
-Permet de repérer les communications inhabituelles entre machines, notamment les tentatives de propagation latérale.
-
-ETAPE 2 - COMPARAISON AVEC LE GRAPHE MITRE
-
-Parades retrouvées dans le graphe :
-
-Executable Allowlisting
-
-Network Traffic Analysis
-
-Parades proposées mais non retrouvées sous le même nom :
-
-Network Traffic Filtering
-
-Credential Hardening
-
-Parades supplémentaires proposées par MITRE :
-
-Service Binary Verification
-
-Network Traffic Policy Mapping
-
-Firmware Behavior Analysis
-
-Software Update
-
-Dynamic Analysis
-
-Logical Link Mapping
-
-Network Vulnerability Assessment
-
-Encrypted Tunnels
-
-Routing Access Mediation
-
-Parade de MITRE qui m'avait échappé :
-
-Network Vulnerability Assessment. Cette parade permet d'identifier les vulnérabilités des machines et les systèmes qui nécessitent des correctifs. Elle aurait pu aider à repérer les machines vulnérables utilisées pour la propagation de NotPetya.
-
-Parade personnelle absente du graphe :
-
-Credential Hardening. Cette protection reste pertinente car elle permet de renforcer la sécurité des identifiants et de limiter leur vol ou leur réutilisation.
-
-Conclusion :
-
-Les parades D3FEND permettent de limiter l'exécution du malware, de détecter sa propagation et de réduire les vulnérabilités exploitables. Network Vulnerability Assessment aurait notamment permis d'identifier certains systèmes vulnérables avant l'attaque.
+Les parades **D3FEND** permettent à la fois de limiter l'exécution initiale du malware, de détecter sa propagation sur le réseau et de réduire les vulnérabilités exploitables. L'ajout de **`Network Vulnerability Assessment`** aurait notamment permis d'identifier les systèmes vulnérables avant le déclenchement de l'attaque.
